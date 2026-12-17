@@ -144,8 +144,8 @@ export default function TopBar({
             <div className="w-6 h-6 rounded-full bg-[#4169E1]/15 text-[#4169E1] flex items-center justify-center">
               <UserCheck className="w-3.5 h-3.5" />
             </div>
-            <span className="text-xs font-medium text-[#171717] truncate max-w-[130px]">
-              {analystEmail || "analyst@quantumshield.ai"}
+            <span className="text-xs font-medium text-[#171717] truncate max-w-[165px]">
+              {analystEmail || "analyst@moneytrail.ai"}
             </span>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { X, Lock, ArrowRight } from "lucide-react";
 import BrandLogo from "../BrandLogo";
 
 export default function LoginModal({ open, onClose, onSuccess }) {
-  const [email, setEmail] = useState("analyst@quantumshield.ai");
+  const [email, setEmail] = useState("analyst@moneytrail.ai");
   const [password, setPassword] = useState("••••••••••••");
 
   const handleSubmit = (e) => {
@@ -40,7 +40,7 @@ export default function LoginModal({ open, onClose, onSuccess }) {
               Analyst Workspace Sign In
             </h3>
             <p className="text-xs text-[#777777] mt-1">
-              Enter demo credentials to access the Quantum Shield AML Workbench.
+              Enter demo credentials to access the MoneyTrail AML Workbench.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">

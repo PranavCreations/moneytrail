@@ -43,7 +43,7 @@ export default function TrustSection() {
             See Beyond Transactions. Discover Hidden Connections.
           </h2>
           <p className="mt-3 text-[#777777] text-base">
-            Traditional rule engines inspect single transfers in isolation. Quantum Shield fuses
+            Traditional rule engines inspect single transfers in isolation. MoneyTrail fuses
             graph topology, temporal ordering, and quantum kernel geometry.
           </p>
         </motion.div>

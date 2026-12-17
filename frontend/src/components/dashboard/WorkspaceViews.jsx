@@ -179,7 +179,7 @@ export function FraudAlertsView({
                 </span>
               </div>
               <span className="font-mono-code text-xs font-bold text-[#171717]">
-                ${Number(a.total_amount).toLocaleString()}
+                ${Number(a.total_amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">{a.reason}</p>
@@ -325,7 +325,7 @@ export function SettingsView({
           <CheckCircle2 className="w-4 h-4 text-[#16A36A]" /> Quantum Transparency Policy
         </div>
         <p>
-          Quantum Shield executes Qiskit&apos;s <span className="font-mono-code">FidelityStatevectorKernel</span>{" "}
+          MoneyTrail executes Qiskit&apos;s <span className="font-mono-code">FidelityStatevectorKernel</span>{" "}
           on a classical statevector simulator (4 qubits, 400 balanced samples) and never masks
           simulated results as hardware QPU execution.
         </p>

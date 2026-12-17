@@ -12,7 +12,7 @@ import DashboardShell from "./components/dashboard/DashboardShell";
 export default function App() {
   const [view, setView] = useState("landing"); // "landing" | "dashboard"
   const [loginOpen, setLoginOpen] = useState(false);
-  const [analystEmail, setAnalystEmail] = useState("analyst@quantumshield.ai");
+  const [analystEmail, setAnalystEmail] = useState("analyst@moneytrail.ai");
 
   const openDashboard = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

@@ -122,6 +122,12 @@ def test_vercel_api_prefix_mount():
         a = client.get("/api/alerts")
         assert a.status_code == 200
         assert a.json()["count"] >= 30
+        acct = client.get("/api/accounts/ACC_0001")
+        assert acct.status_code == 200
+        assert acct.json()["account"] == "ACC_0001"
+        sar = client.get("/api/export/sar")
+        assert sar.status_code == 200
+        assert "account,risk_score,disposition" in sar.text
 
 
 def test_frontend_builds_cleanly():

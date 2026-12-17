@@ -93,7 +93,7 @@ export default function HeroSection({ onExplorePlatform }) {
           className="lg:col-span-6 relative"
         >
           <div
-            className="relative h-[390px] sm:h-[460px] rounded-3xl liquid-glass p-4 sm:p-6 overflow-hidden lg:[transform:perspective(1000px)_rotateY(-3deg)_rotateX(2deg)]"
+            className="relative h-[420px] sm:h-[470px] rounded-3xl liquid-glass p-4 sm:p-6 overflow-hidden lg:[transform:perspective(1000px)_rotateY(-3deg)_rotateX(2deg)]"
             style={{
               background:
                 "linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(241,245,255,0.72) 55%, rgba(243,238,255,0.76) 100%)",
@@ -158,9 +158,9 @@ export default function HeroSection({ onExplorePlatform }) {
 
             {/* Connected Account Nodes */}
             <motion.div
-              animate={{ y: [0, -6, 0] }}
+              animate={{ y: [0, -5, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-7 top-24 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5"
+              className="absolute left-5 top-20 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5"
             >
               <div className="w-8 h-8 rounded-full bg-[#4169E1]/15 flex items-center justify-center text-[#4169E1]">
                 <GitBranch className="w-4 h-4" />
@@ -172,9 +172,9 @@ export default function HeroSection({ onExplorePlatform }) {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, 7, 0] }}
+              animate={{ y: [0, 6, 0] }}
               transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute right-7 top-28 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5"
+              className="absolute right-5 top-24 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5"
             >
               <div className="w-8 h-8 rounded-full bg-[#EF4444]/15 flex items-center justify-center text-[#EF4444]">
                 <ShieldAlert className="w-4 h-4" />
@@ -186,9 +186,9 @@ export default function HeroSection({ onExplorePlatform }) {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -5, 0] }}
+              animate={{ y: [0, -4, 0] }}
               transition={{ duration: 5.1, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-1/3 bottom-24 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5"
+              className="absolute left-1/2 -translate-x-1/2 bottom-24 sm:bottom-28 liquid-glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 whitespace-nowrap"
             >
               <div className="w-8 h-8 rounded-full bg-[#7955E8]/15 flex items-center justify-center text-[#7955E8]">
                 <Sparkles className="w-4 h-4" />

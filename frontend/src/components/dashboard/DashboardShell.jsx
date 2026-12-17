@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { X } from "lucide-react";
 import { apiFetchJson } from "../../api";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
@@ -110,6 +111,7 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
 
   const inspectAccount = async (acctId) => {
     if (!acctId) return;
+    setError("");
     if (!isLiveMode) {
       setAccountDetail({
         account: acctId,
@@ -203,6 +205,11 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     };
   }, []);
 
+  const handleSelectTab = (tab) => {
+    setError("");
+    setActiveTab(tab);
+  };
+
   const handlePatternChange = async (pat) => {
     setPatternFilter(pat);
     if (isLiveMode) {
@@ -250,9 +257,9 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     <div className="min-h-screen flex bg-[#F8F9FB] ambient-mesh text-[#171717]">
       <Sidebar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         onBackHome={onBackHome}
-        alertCount={activeAlerts.length}
+        alertCount={isLiveMode && summary ? summary.alert_count : activeAlerts.length}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -276,8 +283,16 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
 
         <main className="flex-1 p-4 sm:p-6 pt-3 max-w-7xl w-full mx-auto space-y-5">
           {error && (
-            <div className="rounded-2xl bg-[#EF4444]/10 border border-[#EF4444]/30 px-4 py-3 text-xs font-medium text-[#EF4444]">
-              {error}
+            <div className="rounded-2xl bg-[#EF4444]/10 border border-[#EF4444]/30 px-4 py-3 text-xs font-medium text-[#EF4444] flex items-center justify-between gap-3">
+              <span>{error}</span>
+              <button
+                type="button"
+                onClick={() => setError("")}
+                className="p-1 rounded-lg hover:bg-[#EF4444]/15 cursor-pointer"
+                aria-label="Dismiss error"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             </div>
           )}
 

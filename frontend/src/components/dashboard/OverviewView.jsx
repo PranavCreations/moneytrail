@@ -171,7 +171,7 @@ export default function OverviewView({
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={DEMO_RISK_DISTRIBUTION}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="bucket" tick={{ fontSize: 10, fill: "#777777" }} />
+                <XAxis dataKey="bucket" interval={0} tick={{ fontSize: 10, fill: "#777777" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#777777" }} />
                 <Tooltip />
                 <Bar dataKey="count" radius={[6, 6, 0, 0]} name="Accounts">
@@ -242,7 +242,7 @@ export default function OverviewView({
                       </button>
                     </td>
                     <td className="py-3 px-3 text-right font-bold text-[#171717]">
-                      ${Number(tx.amount).toLocaleString()}
+                      ${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-2">

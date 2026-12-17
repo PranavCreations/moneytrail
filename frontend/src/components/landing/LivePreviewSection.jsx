@@ -55,7 +55,7 @@ export default function LivePreviewSection({ onOpenDashboard }) {
               <span className="w-3 h-3 rounded-full bg-[#F59E0B]/80" />
               <span className="w-3 h-3 rounded-full bg-[#16A36A]/80" />
               <span className="ml-2 text-xs font-semibold text-[#777777]">
-                Quantum Shield Analytics Preview (Demo Dataset)
+                MoneyTrail Analytics Preview (Demo Dataset)
               </span>
             </div>
             <button
@@ -134,7 +134,7 @@ export default function LivePreviewSection({ onOpenDashboard }) {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={DEMO_RISK_DISTRIBUTION}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="bucket" tick={{ fontSize: 10, fill: "#777777" }} />
+                    <XAxis dataKey="bucket" interval={0} tick={{ fontSize: 10, fill: "#777777" }} />
                     <YAxis tick={{ fontSize: 11, fill: "#777777" }} />
                     <Tooltip />
                     <Bar dataKey="count" radius={[8, 8, 0, 0]} name="Accounts">

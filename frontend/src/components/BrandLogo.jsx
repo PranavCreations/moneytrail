@@ -47,7 +47,7 @@ export default function BrandLogo({ size = 34, showSubtitle = false }) {
       </div>
       <div className="leading-tight">
         <span className="font-display text-[15px] font-extrabold tracking-tight text-[#171717]">
-          QUANTUM <span className="text-[#4169E1]">SHIELD</span>
+          MONEY<span className="text-[#4169E1]">TRAIL</span>
         </span>
         {showSubtitle && (
           <div className="text-[11px] font-medium text-[#777777]">

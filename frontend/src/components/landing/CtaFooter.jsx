@@ -22,7 +22,7 @@ export default function CtaFooter({ onStartAnalysing }) {
             Make Financial Systems Smarter and Safer.
           </h2>
           <p className="mt-4 text-[#777777] max-w-xl mx-auto">
-            Launch the Quantum Shield investigation workbench to inspect live transaction graphs,
+            Launch the MoneyTrail investigation workbench to inspect live transaction graphs,
             compare Classical vs Quantum SVMs, and stress-test evasion defenses.
           </p>
           <div className="mt-8">
@@ -58,12 +58,12 @@ export default function CtaFooter({ onStartAnalysing }) {
             <a href="#about" className="hover:text-[#171717]">About</a>
             <a href="#features" className="hover:text-[#171717]">Features</a>
             <a href="#technology" className="hover:text-[#171717]">Technology</a>
-            <a href="mailto:security@quantumshield.ai" className="hover:text-[#171717]">Contact</a>
+            <a href="mailto:security@moneytrail.ai" className="hover:text-[#171717]">Contact</a>
           </div>
         </div>
 
         <div className="mx-auto max-w-6xl mt-8 pt-6 border-t border-slate-200/70 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[#777777]">
-          <span>© 2026 Quantum Shield. All rights reserved.</span>
+          <span>© 2026 MoneyTrail. All rights reserved.</span>
           <span>Powered by FastAPI, NetworkX, scikit-learn, Qiskit &amp; React Flow.</span>
         </div>
       </footer>

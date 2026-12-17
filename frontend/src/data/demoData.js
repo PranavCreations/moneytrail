@@ -1,5 +1,5 @@
 /**
- * Realistic DEMO DATA for the Quantum Shield landing preview and offline simulator mode.
+ * Realistic DEMO DATA for the MoneyTrail landing preview and offline simulator mode.
  * Live Qiskit Statevector Kernel + FastAPI calculations are clearly distinguished when connected.
  */
 

@@ -315,6 +315,7 @@ class DispositionRequest(BaseModel):
 @app.post("/accounts/{account_id}/disposition")
 def set_account_disposition(account_id: str, req: DispositionRequest) -> dict:
     """Persist investigator case status and compliance note for an account."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         exists = conn.execute(
             "SELECT 1 FROM account_scores WHERE account = ?", (account_id,)
@@ -341,6 +342,7 @@ def set_account_disposition(account_id: str, req: DispositionRequest) -> dict:
 @app.get("/export/sar")
 def export_sar_csv() -> StreamingResponse:
     """Export flagged accounts and plain-English reasons as a compliance SAR CSV."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         rows = conn.execute(
             """
@@ -393,6 +395,7 @@ def export_sar_csv() -> StreamingResponse:
 @app.get("/accounts/{account_id}")
 def get_account_detail(account_id: str) -> dict:
     """Return full 'why flagged' profile, features, ML verdicts, disposition, and transactions."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         acct_row = conn.execute(
             "SELECT * FROM account_scores WHERE account = ?", (account_id,)
@@ -490,6 +493,7 @@ class LaundererRequest(BaseModel):
 @app.post("/simulate/launderer")
 def simulate_launderer(req: LaundererRequest) -> dict:
     """Phase 7a: Apply launderer evasion tactics and measure caught vs missed."""
+    ensure_analyzed_if_empty()
     tx_df, _ = load_transactions_df()
     return simulate_launderer_evasion(
         tx_df,
