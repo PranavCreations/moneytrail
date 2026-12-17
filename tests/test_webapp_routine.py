@@ -115,6 +115,13 @@ def test_vercel_api_prefix_mount():
         h = client.get("/api/health")
         assert h.status_code == 200
         assert h.json()["status"] == "ok"
+        # Cold-start self-healing endpoints return valid populated data
+        m = client.get("/api/metrics")
+        assert m.status_code == 200
+        assert m.json()["has_run"] is True
+        a = client.get("/api/alerts")
+        assert a.status_code == 200
+        assert a.json()["count"] >= 30
 
 
 def test_frontend_builds_cleanly():

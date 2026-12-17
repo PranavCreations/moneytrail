@@ -6,6 +6,7 @@ import {
   MiniMap,
   Handle,
   Position,
+  MarkerType,
 } from "@xyflow/react";
 import { ShieldAlert, Lock } from "lucide-react";
 import { DEMO_FLOW_GRAPH } from "../../data/demoData";
@@ -113,6 +114,7 @@ export default function NetworkAnalysisView({
         target: d.target,
         label: d.label,
         animated: Boolean(d.is_alert_edge),
+        markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 14, height: 14 },
         style: { stroke, strokeWidth: d.is_alert_edge ? 2.2 : 1.2 },
         labelStyle: { fontSize: 10, fill: "#475569", fontWeight: 600 },
       };
@@ -163,6 +165,7 @@ export default function NetworkAnalysisView({
       <div className="liquid-glass rounded-3xl p-2 h-[540px]">
         <div className="w-full h-full rounded-2xl overflow-hidden bg-white/85 border border-white">
           <ReactFlow
+            key={`${patternFilter}-${nodes.length}-${isLiveBackend}`}
             nodes={nodes}
             edges={edges}
             nodeTypes={nodeTypes}

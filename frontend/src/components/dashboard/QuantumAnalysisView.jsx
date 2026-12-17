@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Atom, Cpu, AlertTriangle, Zap } from "lucide-react";
+import { apiFetchJson } from "../../api";
 import { DEMO_QUANTUM_SUMMARY } from "../../data/demoData";
 
 export default function QuantumAnalysisView({
@@ -26,7 +27,7 @@ export default function QuantumAnalysisView({
     setSimRunning(true);
     setSimError("");
     try {
-      const res = await fetch("/api/simulate/launderer", {
+      const json = await apiFetchJson("/api/simulate/launderer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -36,8 +37,6 @@ export default function QuantumAnalysisView({
           run_quantum: true,
         }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.detail || "Simulation failed");
       setSimResult(json);
     } catch (err) {
       setSimError(err.message);

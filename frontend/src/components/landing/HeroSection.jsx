@@ -93,11 +93,10 @@ export default function HeroSection({ onExplorePlatform }) {
           className="lg:col-span-6 relative"
         >
           <div
-            className="relative h-[440px] sm:h-[470px] rounded-3xl liquid-glass p-6 overflow-hidden"
+            className="relative h-[390px] sm:h-[460px] rounded-3xl liquid-glass p-4 sm:p-6 overflow-hidden lg:[transform:perspective(1000px)_rotateY(-3deg)_rotateX(2deg)]"
             style={{
               background:
                 "linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(241,245,255,0.72) 55%, rgba(243,238,255,0.76) 100%)",
-              transform: "perspective(1000px) rotateY(-3deg) rotateX(2deg)",
             }}
           >
             {/* Quantum particles */}

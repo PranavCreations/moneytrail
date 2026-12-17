@@ -299,6 +299,23 @@ def load_transactions_df(db_path: Path = DB_PATH) -> tuple[pd.DataFrame, str]:
     return df, name
 
 
+_COLD_START_LOCK = threading.Lock()
+
+
+def ensure_analyzed_if_empty(db_path: Path = DB_PATH) -> None:
+    """On cold serverless instances with empty SQLite, seed and analyze demo data automatically."""
+    init_db(db_path)
+    with get_conn(db_path) as conn:
+        run_count = conn.execute("SELECT COUNT(*) FROM analysis_runs").fetchone()[0]
+    if run_count > 0:
+        return
+    with _COLD_START_LOCK:
+        with get_conn(db_path) as conn:
+            run_count = conn.execute("SELECT COUNT(*) FROM analysis_runs").fetchone()[0]
+        if run_count == 0:
+            run_full_analysis(db_path=db_path, run_quantum_scoring=True)
+
+
 def run_full_analysis(
     db_path: Path = DB_PATH,
     run_quantum_scoring: bool = True,

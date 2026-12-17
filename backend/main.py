@@ -17,6 +17,7 @@ from backend.service import (
     DB_PATH,
     DEFAULT_TX_PATH,
     MODEL_BUNDLE,
+    ensure_analyzed_if_empty,
     get_conn,
     init_db,
     load_transactions_df,
@@ -97,6 +98,7 @@ def analyze(run_quantum: bool = True) -> dict:
 @app.get("/metrics")
 def get_latest_metrics() -> dict:
     """Fetch the latest stored analysis run summary and model comparison."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         row = conn.execute(
             "SELECT dataset_name, summary_json, model_comparison_json, created_at FROM analysis_runs ORDER BY id DESC LIMIT 1"
@@ -130,6 +132,7 @@ def get_alerts(
         query += " WHERE " + " AND ".join(clauses)
     query += " ORDER BY CASE severity WHEN 'high' THEN 0 ELSE 1 END, total_amount DESC"
 
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         rows = conn.execute(query, params).fetchall()
 
@@ -156,6 +159,7 @@ def get_graph(
     max_edges: int = Query(default=320, ge=20, le=1500),
 ) -> dict:
     """Return Cytoscape-ready suspicious network graph with flagged and context edges."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         alert_rows = conn.execute("SELECT * FROM alerts").fetchall()
         acct_rows = conn.execute("SELECT * FROM account_scores").fetchall()
@@ -266,6 +270,7 @@ def list_accounts(
     limit: int = Query(default=100, ge=1, le=1000),
 ) -> dict:
     """Searchable risk-ranked account directory for AML investigators."""
+    ensure_analyzed_if_empty()
     with get_conn() as conn:
         rows = conn.execute(
             """
@@ -499,6 +504,7 @@ def simulate_launderer(req: LaundererRequest) -> dict:
 @app.get("/freeze-plan")
 def get_freeze_plan() -> dict:
     """Phase 7b: Compute minimum-harm account freeze set breaking all detected loops."""
+    ensure_analyzed_if_empty()
     tx_df, _ = load_transactions_df()
     with get_conn() as conn:
         alert_rows = conn.execute("SELECT * FROM alerts").fetchall()

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { apiFetchJson } from "../../api";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import OverviewView from "./OverviewView";
@@ -42,22 +43,16 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
   const isLiveMode = backendOnline && useLiveBackend;
 
   const loadWorkspaceData = async (pat = patternFilter) => {
-    const [alertsRes, graphRes, acctsRes, freezeRes] = await Promise.all([
-      fetch(`/api/alerts?pattern=${encodeURIComponent(pat)}`),
-      fetch(`/api/graph?pattern=${encodeURIComponent(pat)}&max_edges=320`),
-      fetch("/api/accounts?only_flagged=false&limit=250"),
-      fetch("/api/freeze-plan"),
+    const [aj, gj, acj, fz] = await Promise.all([
+      apiFetchJson(`/api/alerts?pattern=${encodeURIComponent(pat)}`),
+      apiFetchJson(`/api/graph?pattern=${encodeURIComponent(pat)}&max_edges=320`),
+      apiFetchJson("/api/accounts?only_flagged=false&limit=250"),
+      apiFetchJson("/api/freeze-plan"),
     ]);
-    if (alertsRes.ok) {
-      const aj = await alertsRes.json();
-      setAlerts(aj.alerts || []);
-    }
-    if (graphRes.ok) setGraphData(await graphRes.json());
-    if (acctsRes.ok) {
-      const acj = await acctsRes.json();
-      setAccounts(acj.accounts || []);
-    }
-    if (freezeRes.ok) setFreezePlan(await freezeRes.json());
+    setAlerts(aj.alerts || []);
+    setGraphData(gj);
+    setAccounts(acj.accounts || []);
+    setFreezePlan(fz);
   };
 
   const runLiveAnalysis = async (pat = "all") => {
@@ -65,9 +60,7 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     setBusyLabel("Running Qiskit Statevector & Graph Analysis...");
     setError("");
     try {
-      const res = await fetch("/api/analyze", { method: "POST" });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Analysis failed");
+      const data = await apiFetchJson("/api/analyze", { method: "POST" });
       setSummary(data.summary);
       setComparison(data.model_comparison);
       await loadWorkspaceData(pat);
@@ -84,8 +77,7 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     setBusyLabel("Loading seeded 5,000-tx dataset...");
     setError("");
     try {
-      const res = await fetch("/api/demo/load?seed=42", { method: "POST" });
-      if (!res.ok) throw new Error("Failed to load seeded demo");
+      await apiFetchJson("/api/demo/load?seed=42", { method: "POST" });
       setPatternFilter("all");
       await runLiveAnalysis("all");
     } catch (err) {
@@ -104,9 +96,7 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.detail || "CSV upload rejected");
+      await apiFetchJson("/api/upload", { method: "POST", body: form });
       setPatternFilter("all");
       await runLiveAnalysis("all");
     } catch (err) {
@@ -152,9 +142,9 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     }
 
     try {
-      const res = await fetch(`/api/accounts/${encodeURIComponent(acctId)}`);
-      if (!res.ok) throw new Error(`Account ${acctId} not found`);
-      setAccountDetail(await res.json());
+      setAccountDetail(
+        await apiFetchJson(`/api/accounts/${encodeURIComponent(acctId)}`)
+      );
     } catch (err) {
       setError(err.message);
     }
@@ -164,7 +154,7 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     setSavingDisp(true);
     setError("");
     try {
-      const res = await fetch(
+      const data = await apiFetchJson(
         `/api/accounts/${encodeURIComponent(acctId)}/disposition`,
         {
           method: "POST",
@@ -172,8 +162,6 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
           body: JSON.stringify({ status, note }),
         }
       );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Failed to save disposition");
       setAccountDetail((prev) =>
         prev
           ? {
@@ -195,12 +183,10 @@ export default function DashboardShell({ analystEmail, onBackHome }) {
     let cancelled = false;
     (async () => {
       try {
-        const hRes = await fetch("/api/health");
-        if (!hRes.ok) throw new Error("offline");
+        await apiFetchJson("/api/health");
         if (!cancelled) setBackendOnline(true);
 
-        const mRes = await fetch("/api/metrics");
-        const mJson = await mRes.json();
+        const mJson = await apiFetchJson("/api/metrics");
         if (mJson.has_run && !cancelled) {
           setSummary(mJson.summary);
           setComparison(mJson.model_comparison);

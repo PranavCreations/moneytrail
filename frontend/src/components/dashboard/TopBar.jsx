@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bell, Search, Menu, RefreshCw, UserCheck } from "lucide-react";
 
 export default function TopBar({
@@ -15,6 +15,24 @@ export default function TopBar({
   onSelectAlert,
 }) {
   const [notifOpen, setNotifOpen] = useState(false);
+  const notifRef = useRef(null);
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setNotifOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 px-4 sm:px-6 pt-4 pb-2">
@@ -71,7 +89,7 @@ export default function TopBar({
             <span className="hidden md:inline">Run Analysis</span>
           </button>
 
-          <div className="relative">
+          <div className="relative" ref={notifRef}>
             <button
               onClick={() => setNotifOpen((v) => !v)}
               className="relative p-2 rounded-xl bg-white/85 border border-slate-200 text-[#171717] hover:bg-white cursor-pointer"
@@ -86,31 +104,37 @@ export default function TopBar({
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 liquid-glass rounded-2xl p-3 shadow-xl z-40">
+              <div className="absolute right-0 mt-2 w-80 max-w-[90vw] liquid-glass rounded-2xl p-3 shadow-xl z-40">
                 <div className="text-xs font-bold text-[#171717] mb-2">
                   Latest High-Risk Signals
                 </div>
                 <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {alerts.slice(0, 5).map((a) => (
-                    <button
-                      key={a.alert_id}
-                      onClick={() => {
-                        setNotifOpen(false);
-                        onSelectAlert(a);
-                      }}
-                      className="w-full text-left rounded-xl bg-white/85 p-2.5 border border-slate-100 hover:border-[#4169E1] cursor-pointer"
-                    >
-                      <div className="flex justify-between text-xs font-bold text-[#171717]">
-                        <span>{a.primary_account}</span>
-                        <span className="text-[#EF4444]">
-                          ${Number(a.total_amount).toLocaleString()}
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-[#777777] line-clamp-2 mt-0.5">
-                        {a.reason}
-                      </div>
-                    </button>
-                  ))}
+                  {alerts.length === 0 ? (
+                    <div className="text-xs text-[#777777] py-3 text-center">
+                      No active alerts in current filter.
+                    </div>
+                  ) : (
+                    alerts.slice(0, 5).map((a) => (
+                      <button
+                        key={a.alert_id}
+                        onClick={() => {
+                          setNotifOpen(false);
+                          onSelectAlert(a);
+                        }}
+                        className="w-full text-left rounded-xl bg-white/85 p-2.5 border border-slate-100 hover:border-[#4169E1] cursor-pointer"
+                      >
+                        <div className="flex justify-between text-xs font-bold text-[#171717]">
+                          <span>{a.primary_account}</span>
+                          <span className="text-[#EF4444]">
+                            ${Number(a.total_amount).toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#777777] line-clamp-2 mt-0.5">
+                          {a.reason}
+                        </div>
+                      </button>
+                    ))
+                  )}
                 </div>
               </div>
             )}
